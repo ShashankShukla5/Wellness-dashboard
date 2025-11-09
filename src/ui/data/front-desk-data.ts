@@ -1,0 +1,458 @@
+// Today's snapshot metrics for front desk operations
+export const todayMetrics = {
+  bookingsDue: {
+    value: 47,
+    target: 52,
+    percentage: 90.4,
+    trend: { value: 8.2, isPositive: true },
+  },
+  checkedIn: {
+    value: 34,
+    total: 47,
+    percentage: 72.3,
+    trend: { value: 5.1, isPositive: true },
+  },
+  noShows: {
+    value: 3,
+    total: 47,
+    percentage: 6.4,
+    trend: { value: 2.1, isPositive: false },
+  },
+  dailyTarget: {
+    achieved: 78.5,
+    revenue: 1847,
+    target: 2350,
+    trend: { value: 12.3, isPositive: true },
+  },
+};
+
+// Upcoming appointments for today
+export const upcomingAppointments = [
+  {
+    id: "apt_001",
+    time: "09:00 AM",
+    service: "Personal Training",
+    serviceId: "srv_003",
+    member: {
+      name: "Richard Harris",
+      avatar: "https://github.com/yusufhilmi.png",
+      id: "mem_001",
+      email: "richard.harris@email.com",
+      phone: "(555) 123-4567",
+    },
+    status: "confirmed",
+    practitioner: "John Smith",
+    duration: 60,
+    isRisky: false,
+    room: "Fitness Studio A",
+    price: 85,
+    servicePrice: 85,
+    prepaidAmount: 85,
+    date: new Date().toISOString().split("T")[0],
+    notes:
+      "Regular client, prefers high-intensity workouts. Focus on upper body today.",
+    // Fully paid service - eligible for tips
+    paidItems: [
+      {
+        id: "service_001",
+        booking_id: "apt_001",
+        kind: "service",
+        name: "Personal Training",
+        category: "Fitness",
+        practitioner: "John Smith",
+        duration_minutes: 60,
+        unit_price: 85,
+        final_price: 85,
+        status: "paid",
+        quantity: 1,
+        is_tip_eligible: true,
+      },
+    ],
+  },
+  {
+    id: "apt_002",
+    time: "09:30 AM",
+    service: "Yoga Class",
+    serviceId: "srv_004",
+    member: {
+      name: "Sarah Mitchell",
+      avatar: "https://github.com/kdrnp.png",
+      id: "mem_002",
+      email: "sarah.mitchell@email.com",
+      phone: "(555) 234-5678",
+    },
+    status: "confirmed",
+    practitioner: "Emma Wilson",
+    duration: 90,
+    isRisky: false,
+    room: "Yoga Studio",
+    price: 25,
+    servicePrice: 25,
+    prepaidAmount: 25,
+    date: new Date().toISOString().split("T")[0],
+    notes:
+      "Beginner level class. Sarah is new to yoga, provide modifications as needed.",
+  },
+  {
+    id: "apt_003",
+    time: "10:00 AM",
+    service: "Deep Tissue Massage",
+    serviceId: "srv_001",
+    member: {
+      name: "Michael Chen",
+      avatar: "https://github.com/yahyabedirhan.png",
+      id: "mem_003",
+      email: "michael.chen@email.com",
+      phone: "(555) 345-6789",
+    },
+    status: "no-show",
+    practitioner: "Lisa Rodriguez",
+    duration: 75,
+    isRisky: true,
+    room: "Treatment Room 2",
+    price: 120,
+    date: new Date().toISOString().split("T")[0],
+    notes:
+      "Client prefers medium pressure. Has lower back tension from desk work.",
+  },
+  {
+    id: "apt_004",
+    time: "10:30 AM",
+    service: "Pilates Session",
+    serviceId: "srv_008",
+    member: {
+      name: "Jennifer Adams",
+      avatar: "https://github.com/denizbuyuktas.png",
+      id: "mem_004",
+      email: "jennifer.adams@email.com",
+      phone: "(555) 456-7890",
+    },
+    status: "checked-in",
+    practitioner: "David Park",
+    duration: 60,
+    isRisky: false,
+    room: "Pilates Studio",
+    price: 65,
+    servicePrice: 65,
+    prepaidAmount: 65,
+    date: new Date().toISOString().split("T")[0],
+    notes: "Intermediate level. Focus on core strengthening exercises.",
+    unpaidItems: [
+      {
+        id: "line_addon_001",
+        booking_id: "apt_004",
+        kind: "add_on",
+        name: "Aromatherapy Enhancement",
+        category: "Spa Add-on",
+        practitioner: "David Park",
+        unit_price: 25,
+        discount_amount: 0,
+        final_price: 25,
+        status: "unpaid",
+        quantity: 1,
+        is_tip_eligible: true,
+      },
+      {
+        id: "line_product_001",
+        booking_id: "apt_004",
+        kind: "product",
+        name: "Recovery Smoothie",
+        category: "Nutrition",
+        unit_price: 12,
+        discount_amount: 0,
+        final_price: 12,
+        status: "unpaid",
+        quantity: 1,
+        is_tip_eligible: false,
+      },
+    ],
+  },
+  {
+    id: "apt_009",
+    time: "11:15 AM",
+    service: "Swedish Massage",
+    serviceId: "srv_001", // Using same as Deep Tissue for demo
+    member: {
+      name: "Thomas Wilson",
+      avatar: "https://github.com/yahyabedirhan.png",
+      id: "mem_009",
+      email: "thomas.wilson@email.com",
+      phone: "(555) 901-2345",
+    },
+    status: "checked-in",
+    practitioner: "Sarah Martinez",
+    duration: 60,
+    isRisky: false,
+    room: "Treatment Room 3",
+    price: 95,
+    servicePrice: 95,
+    prepaidAmount: 95,
+    date: new Date().toISOString().split("T")[0],
+    notes: "Regular client, prefers medium pressure. No outstanding balance.",
+    // Fully paid service - eligible for tips
+    paidItems: [
+      {
+        id: "service_009",
+        booking_id: "apt_009",
+        kind: "service",
+        name: "Swedish Massage",
+        category: "Spa",
+        practitioner: "Sarah Martinez",
+        duration_minutes: 60,
+        unit_price: 95,
+        final_price: 95,
+        status: "paid",
+        quantity: 1,
+        is_tip_eligible: true,
+      },
+    ],
+  },
+  {
+    id: "apt_005",
+    time: "11:00 AM",
+    service: "Nutrition Consultation",
+    serviceId: "srv_009", // Using facial treatment as closest match
+    member: {
+      name: "Robert Taylor",
+      avatar: "https://github.com/shoaibux1.png",
+      id: "mem_005",
+      email: "robert.taylor@email.com",
+      phone: "(555) 567-8901",
+    },
+    status: "not-confirmed",
+    practitioner: "Dr. Amanda Foster",
+    duration: 45,
+    isRisky: true,
+    room: "Consultation Room 1",
+    price: 95,
+    notes:
+      "Initial consultation. Client wants to discuss weight management and meal planning. Needs confirmation call.",
+    unpaidItems: [
+      {
+        id: "line_002",
+        booking_id: "apt_005",
+        kind: "product",
+        name: "Protein Powder - Vanilla",
+        category: "Supplements",
+        unit_price: 45,
+        discount_amount: 5,
+        final_price: 40,
+        status: "unpaid",
+        quantity: 1,
+        is_tip_eligible: false,
+      },
+      {
+        id: "line_003",
+        booking_id: "apt_005",
+        kind: "add_on",
+        name: "Meal Plan - 7 Days",
+        category: "Nutrition",
+        practitioner: "Dr. Amanda Foster",
+        unit_price: 35,
+        discount_amount: 0,
+        final_price: 35,
+        status: "unpaid",
+        quantity: 1,
+        is_tip_eligible: true,
+      },
+    ],
+
+    servicePrice: 95,
+    prepaidAmount: 0, // No prepayment
+    date: new Date().toISOString().split("T")[0],
+  },
+  {
+    id: "apt_006",
+    time: "11:30 AM",
+    service: "Strength Training",
+    serviceId: "srv_003",
+    member: {
+      name: "Maria Gonzalez",
+      avatar: "https://github.com/polymet-ai.png",
+      id: "mem_006",
+      email: "maria.gonzalez@email.com",
+      phone: "(555) 678-9012",
+    },
+    status: "confirmed",
+    practitioner: "Alex Thompson",
+    duration: 60,
+    isRisky: false,
+    room: "Weight Room",
+    price: 75,
+    date: new Date().toISOString().split("T")[0],
+    notes:
+      "Advanced client. Focus on compound movements and progressive overload.",
+  },
+  {
+    id: "apt_007",
+    time: "12:00 PM",
+    service: "Hot Stone Therapy",
+    serviceId: "srv_002",
+    member: {
+      name: "Daniel Kim",
+      avatar: "https://github.com/yusufhilmi.png",
+      id: "mem_007",
+      email: "daniel.kim@email.com",
+      phone: "(555) 789-0123",
+    },
+    status: "confirmed",
+    practitioner: "Sophie Chen",
+    duration: 90,
+    isRisky: false,
+    room: "Treatment Room 1",
+    price: 150,
+    notes:
+      "First-time hot stone therapy. Explain the process and check temperature comfort.",
+    unpaidItems: [
+      {
+        id: "line_004",
+        booking_id: "apt_007",
+        kind: "add_on",
+        name: "Aromatherapy Enhancement",
+        category: "Spa Add-on",
+        practitioner: "Sophie Chen",
+        unit_price: 25,
+        discount_amount: 0,
+        final_price: 25,
+        status: "unpaid",
+        quantity: 1,
+        is_tip_eligible: true,
+      },
+    ],
+
+    servicePrice: 150,
+    prepaidAmount: 150,
+    date: new Date().toISOString().split("T")[0],
+  },
+  {
+    id: "apt_008",
+    time: "01:00 PM",
+    service: "Cardio Session",
+    serviceId: "srv_005", // Using HIIT as closest match
+    member: {
+      name: "Lisa Johnson",
+      avatar: "https://github.com/kdrnp.png",
+      id: "mem_008",
+      email: "lisa.johnson@email.com",
+      phone: "(555) 890-1234",
+    },
+    status: "not-confirmed",
+    practitioner: "Mike Davis",
+    duration: 45,
+    isRisky: true,
+    room: "Cardio Area",
+    price: 55,
+    date: new Date().toISOString().split("T")[0],
+    notes:
+      "Returning after injury. Keep intensity moderate and monitor heart rate. Awaiting confirmation.",
+  },
+];
+
+// Quick actions for front desk
+export const quickActions = [
+  {
+    id: "action_walkin",
+    title: "Add Walk-In",
+    description: "Instantly add a member to a service without booking",
+    icon: "UserPlusIcon",
+    action: "add_walkin",
+    isPrimary: true,
+  },
+  {
+    id: "action_scheduler",
+    title: "Open Scheduler",
+    description: "Launch calendar view to reschedule or manage",
+    icon: "CalendarIcon",
+    action: "open_scheduler",
+    isPrimary: true,
+  },
+  {
+    id: "action_pos",
+    title: "Point of Sale",
+    description: "Directly open POS to handle payments or upsell",
+    icon: "CreditCardIcon",
+    action: "open_pos",
+    isPrimary: true,
+  },
+];
+
+// AI insights for front desk - contextual and booking-specific
+export const frontDeskInsights = [
+  {
+    id: "insight_upsell",
+    title: "Michael Chen - Upsell Opportunity",
+    description:
+      "Booked 60-min massage at 10AM, but therapist Lisa has 90 mins available. Consider offering upgrade.",
+    type: "opportunity",
+    priority: "medium",
+    impact: "Potential $40 additional revenue",
+    cta: {
+      text: "Offer Upgrade",
+      action: "offer_upgrade",
+    },
+  },
+  {
+    id: "insight_first_visit",
+    title: "Daniel Kim - First Hot Stone Session",
+    description:
+      "First-time Hot Stone Therapy at 12PM. Greet personally and offer facility tour before treatment.",
+    type: "recommendation",
+    priority: "high",
+    impact: "Improve member experience and retention",
+    cta: {
+      text: "Set Reminder",
+      action: "set_greeting_reminder",
+    },
+  },
+  {
+    id: "insight_room_transition",
+    title: "Yoga Room - Back-to-Back Bookings",
+    description:
+      "Sarah's class ends at 11AM, Jennifer's Pilates starts at 10:30AM. Ensure 15-min transition time.",
+    type: "alert",
+    priority: "high",
+    impact: "Prevent scheduling conflicts and delays",
+    cta: {
+      text: "Adjust Schedule",
+      action: "adjust_schedule",
+    },
+  },
+];
+
+// Single insight for backward compatibility
+// Single insight for current component
+export const frontDeskInsight = frontDeskInsights[0];
+
+// Status configurations
+export const statusConfig = {
+  scheduled: {
+    label: "Scheduled",
+    color: "bg-slate-100 text-slate-800 border-slate-200",
+    dotColor: "bg-slate-500",
+  },
+  confirmed: {
+    label: "Confirmed",
+    color: "bg-blue-100 text-blue-800 border-blue-200",
+    dotColor: "bg-blue-500",
+  },
+  "not-confirmed": {
+    label: "Not Confirmed",
+    color: "bg-yellow-100 text-yellow-800 border-yellow-200",
+    dotColor: "bg-yellow-500",
+  },
+  "checked-in": {
+    label: "Checked In",
+    color: "bg-green-100 text-green-800 border-green-200",
+    dotColor: "bg-green-500",
+  },
+  "no-show": {
+    label: "No Show",
+    color: "bg-red-100 text-red-800 border-red-200",
+    dotColor: "bg-red-500",
+  },
+  completed: {
+    label: "Completed",
+    color: "bg-slate-100 text-slate-800 border-slate-200",
+    dotColor: "bg-slate-500",
+  },
+};
